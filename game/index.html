@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LOWTIDE — The Last Light Fishing Club</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="lake-canvas" aria-label="LOWTIDE fishing lake"></canvas>
+
+    <!-- Top Edge HUD -->
+    <header id="hud-top">
+      <div class="hud-brand-group">
+        <div class="brand-line">
+          <span id="brand-title" class="brand-title">LOWTIDE</span>
+          <span class="brand-sep">&middot;</span>
+          <span id="hud-spot-name" class="spot-title">Reedwater Cove</span>
+          <span class="brand-sep">&middot;</span>
+          <span id="hud-clock" class="clock-val">06:00</span>
+          <span id="hud-band" class="band-pill">Morning</span>
+        </div>
+        <nav id="spot-tabs" class="spot-tabs" aria-label="Fishing spots"></nav>
+      </div>
+
+      <div class="hud-stats-group">
+        <div class="stat-box casts-box">
+          <span class="stat-label">CASTS</span>
+          <strong id="hud-casts" class="stat-num casts-num">12/12</strong>
+        </div>
+        <div class="stat-box catches-box">
+          <span class="stat-label">CATCHES</span>
+          <strong id="hud-catches" class="stat-num hero-num">0</strong>
+        </div>
+        <div class="stat-box money-box">
+          <span class="stat-label">EARNED</span>
+          <strong id="hud-earned" class="stat-num hero-num gold-num">$0</strong>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-shop" class="hud-btn">SHOP [S]</button>
+          <button type="button" id="btn-ledger" class="hud-btn">LEDGER [L]</button>
+          <button type="button" id="btn-mute" class="hud-btn btn-mute">SOUND ON</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Action Fight / Bite Banner -->
+    <div id="fight-banner" class="fight-banner is-hidden" role="status" aria-live="polite">
+      <span id="banner-text" class="banner-text">REEL!</span>
+      <span id="banner-dist" class="banner-dist">12.4 m</span>
+    </div>
+
+    <!-- Catch / Outcome Card -->
+    <div id="catch-card" class="catch-card is-hidden" role="status">
+      <div id="catch-title" class="catch-title">Northern Pike 3.2 kg &middot; $90</div>
+      <div id="catch-detail" class="catch-detail">Logged to Club Ledger</div>
+    </div>
+
+    <!-- Subtle Toast -->
+    <div id="hud-toast" class="hud-toast is-hidden" role="status"></div>
+
+    <!-- Bottom-Left Tension Gauge -->
+    <section id="tension-panel" class="tension-panel is-hidden" aria-label="Line tension">
+      <div class="tension-head">
+        <span id="tension-zone-label" class="tension-label">GREEN 1.4x</span>
+        <span id="tension-dist" class="tension-dist">12.4 m</span>
+        <strong id="tension-pct" class="tension-pct">48%</strong>
+      </div>
+      <div class="tension-track">
+        <div class="tension-green-band" aria-hidden="true"></div>
+        <div class="tension-red-band" aria-hidden="true"></div>
+        <div id="tension-fill" class="tension-fill"></div>
+        <div id="tension-needle" class="tension-needle"></div>
+      </div>
+    </section>
+
+    <!-- Bottom-Right Mini Ledger Card -->
+    <aside id="mini-ledger" class="mini-ledger is-hidden" aria-label="Today's catches">
+      <div class="mini-ledger-head">
+        <span class="mini-label">TODAY</span>
+        <strong id="mini-ledger-total" class="mini-total">$0</strong>
+      </div>
+      <div id="mini-ledger-rows" class="mini-rows"></div>
+      <div id="mini-ledger-note" class="mini-note"></div>
+    </aside>
+
+    <!-- Bottom Touch Dock (Portrait Mobile + Touch) -->
+    <div id="touch-dock" class="touch-dock">
+      <div class="touch-steer-row">
+        <button type="button" id="btn-steer-left" class="touch-steer-btn">&#9664; STEER</button>
+        <button type="button" id="btn-steer-right" class="touch-steer-btn">STEER &#9654;</button>
+      </div>
+      <button type="button" id="btn-hold" class="touch-hold-btn">HOLD TO CAST</button>
+    </div>
+
+    <!-- Bottom Desktop Controls Help Strip -->
+    <footer id="controls-bar" class="controls-bar">
+      <span><strong>HOLD</strong> Cast / Reel</span>
+      <span class="dot">&middot;</span>
+      <span><strong>A / D</strong> Steer</span>
+      <span class="dot">&middot;</span>
+      <span><strong>1 / 2 / 3</strong> Spots</span>
+      <span class="dot">&middot;</span>
+      <span><strong>S</strong> Shop</span>
+      <span class="dot">&middot;</span>
+      <span><strong>L</strong> Ledger</span>
+    </footer>
+
+    <!-- Modal Overlays (Shop / Ledger / End of Day) -->
+    <div id="overlay-backdrop" class="overlay-backdrop is-hidden">
+      <div id="overlay-content" class="overlay-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
